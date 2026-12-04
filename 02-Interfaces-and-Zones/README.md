@@ -41,4 +41,3 @@ Run the following command in PAN-OS operational mode (`admin@PA-FW01>`):
 
 ```text
 show interface all
-* Inter-zone traffic is denied by default (`interzone-default`) until security policies are explicitly configured.
