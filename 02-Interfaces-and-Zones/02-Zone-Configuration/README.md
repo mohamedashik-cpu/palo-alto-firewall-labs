@@ -1,3 +1,4 @@
+---
 
 #### 2. `02-Interfaces-and-Zones\02-Zone-Configuration\README.md`
 ```markdown
@@ -31,4 +32,3 @@ On **`LAN-PC`** console:
 ip 192.168.20.10/24 192.168.20.1
 save
 ping 192.168.20.1
-ping 192.168.10.10
