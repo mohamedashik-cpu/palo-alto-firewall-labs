@@ -39,5 +39,7 @@ Click **Commit** at the top-right to push the candidate configuration to the run
 ## 4. CLI Verification
 Run the following command in PAN-OS operational mode (`admin@PA-FW01>`):
 
+![CLI Interface Verification](./03-cli-show-interface.png)
+
 ```text
 show interface all
