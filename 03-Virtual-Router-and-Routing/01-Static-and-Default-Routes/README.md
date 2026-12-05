@@ -1,6 +1,6 @@
-# Lab 03.1: Static Routes, Default Route & FIB Lookup Verification
+# Static and Default Routes
 
-## 1. Lab Objective
+## 1. Objective
 Inspect the `default` Virtual Router routing table, configure a static IPv4 route (`10.10.10.0/24`) via `ethernet1/2` (`192.168.10.254`), and verify RIB route installation (`A S`) and FIB forwarding lookup (`test routing fib-lookup`) on `PA-FW01`.
 
 ## 2. Static Route & Lookup Summary
@@ -14,10 +14,14 @@ Inspect the `default` Virtual Router routing table, configure a static IPv4 rout
 | Source IP | `192.168.10.1` |
 | Route Flags & Metric | `A` (Active), `S` (Static), Metric `10` |
 
-## 3. CLI Verification
+## 3. Step-by-Step Configuration
+1. Navigate to **NETWORK > Virtual Routers** and select **`default`**.
+2. Open **Static Routes > IPv4** and click **Add**.
+3. Configure **Name:** `Static-DMZ-Test`, **Destination:** `10.10.10.0/24`, **Interface:** `ethernet1/2`, **Next Hop:** `192.168.10.254`, **Admin Distance:** `10`, and **Metric:** `10`.
+4. Click **OK** and **Commit** the configuration.
 
-Run the following commands in PAN-OS operational mode (`admin@PA-FW01>`):
+## 4. Verification
 
+### Routing Table Inspection
 ```text
-show routing route destination 10.10.10.0/24
-test routing fib-lookup virtual-router default ip 10.10.10.50
+show routing route
