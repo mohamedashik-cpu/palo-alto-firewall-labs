@@ -1,0 +1,3 @@
+﻿show interface all
+
+show routing route

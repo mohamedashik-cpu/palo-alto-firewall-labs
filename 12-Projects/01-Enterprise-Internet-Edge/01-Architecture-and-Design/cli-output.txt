@@ -1,0 +1,55 @@
+﻿admin@PA-FW01> show interface all
+
+total configured hardware interfaces: 4
+
+name                    id    speed/duplex/state            mac address
+--------------------------------------------------------------------------------
+ethernet1/1             16    1000/full/up                  50:17:33:00:01:01
+ethernet1/2             17    1000/full/up                  50:17:33:00:01:02
+ethernet1/3             18    1000/full/up                  50:17:33:00:01:03
+tunnel                  4     [n/a]/[n/a]/up                ba:db:ee:fb:ad:04
+
+aggregation groups: 0
+
+
+total configured logical interfaces: 6
+
+name                id    vsys zone             forwarding               tag    address
+------------------- ----- ---- ---------------- ------------------------ ------ ------------------
+ethernet1/1         16    1    Untrust          vr:default               0      10.0.137.2/24
+ethernet1/2         17    1    DMZ              vr:default               0      192.168.10.1/24
+ethernet1/3         18    1    Trust            vr:default               0      192.168.20.1/24
+tunnel              4     1                     N/A                      0      N/A
+tunnel.1            256   1    VPN              vr:default               0      N/A
+tunnel.2            257   1    VPN              vr:default               0      N/A
+
+admin@PA-FW01>
+
+admin@PA-FW01> show routing route
+
+flags: A:active, ?:loose, C:connect, H:host, S:static, ~:internal, R:rip, O:ospf, B:bgp,
+       Oi:ospf intra-area, Oo:ospf inter-area, O1:ospf ext-type-1, O2:ospf ext-type-2, E:ecmp, M:multicast
+
+
+VIRTUAL ROUTER: default (id 1)
+  ==========
+destination                                 nexthop                                 metric flags      age   interface          next-AS
+0.0.0.0/0                                   10.0.137.1                              10     A S              ethernet1/1
+10.0.137.0/24                               10.0.137.2                              0      A C              ethernet1/1
+10.0.137.2/32                               0.0.0.0                                 0      A H
+10.10.10.0/24                               192.168.10.254                          10     A S              ethernet1/2
+172.16.90.10/31                             172.16.90.10                            10     A S              tunnel.2
+172.16.90.12/30                             172.16.90.12                            10     A S              tunnel.2
+172.16.90.16/28                             172.16.90.16                            10     A S              tunnel.2
+172.16.90.32/28                             172.16.90.32                            10     A S              tunnel.2
+172.16.90.48/31                             172.16.90.48                            10     A S              tunnel.2
+172.16.90.50/32                             172.16.90.50                            10     A S              tunnel.2
+192.168.10.0/24                             0.0.0.0                                 10       Oi       7148  ethernet1/2
+192.168.10.0/24                             192.168.10.1                            0      A C              ethernet1/2
+192.168.10.1/32                             0.0.0.0                                 0      A H
+192.168.20.0/24                             192.168.20.1                            0      A C              ethernet1/3
+192.168.20.1/32                             0.0.0.0                                 0      A H
+192.168.50.0/24                             0.0.0.0                                 10     A S              tunnel.1
+total routes shown: 16
+
+admin@PA-FW01>
