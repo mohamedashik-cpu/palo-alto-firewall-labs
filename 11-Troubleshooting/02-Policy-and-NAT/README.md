@@ -3,17 +3,18 @@
 ## 1. Objective
 Simulate packet lookups against Security and NAT rulebases on `PA-FW01` (PAN-OS 11.0.0) using WebUI **Test Policy Match** and CLI `test security-policy-match` / `test nat-policy-match` commands.
 
-## 2. Diagnostic Tools & Commands
+## 2. Verified Policy & NAT Match Results (`PA-FW01`)
 
-| Check | WebUI / CLI Command | Purpose |
+| Test Flow | Command / Check | Matched Rule & Result |
 | :--- | :--- | :--- |
-| Security Policy Match | `POLICIES > Security > Test Policy Match` / `test security-policy-match` | Identifies which security rule and action (`allow`/`deny`) a test packet matches |
-| NAT Policy Match | `POLICIES > NAT > Test Policy Match` / `test nat-policy-match` | Verifies source/destination NAT rule matching and translated IP address |
-| Active NAT Policy Table | `show running nat-policy` | Displays active dataplane NAT rules and zone mappings |
+| `Trust` -> `Untrust` (`192.168.20.10` -> `8.8.8.8`, TCP `443`) | `test security-policy-match` | `"Allow-Trust-to-Untrust; index: 4"` -> `action allow` |
+| `Trust` -> `DMZ` (`192.168.20.10` -> `192.168.10.10`, ICMP) | `test security-policy-match` | `"Block-Trust-to-DMZ-Host; index: 6"` -> `action deny` (evaluated ahead of `Allow-Trust-to-DMZ` at index 7) |
+| `Trust` -> `Untrust` (`192.168.20.10` -> `8.8.8.8`, TCP `443`) | `test nat-policy-match` | `SNAT-Trust-to-Untrust-DIPP` (index 1) -> `192.168.20.10:0 => 192.168.30.131:35818 (6), ethernet1/1` |
+| `Untrust` -> `Untrust` (`8.8.8.8` -> `192.168.30.131`, TCP `80`) | `test nat-policy-match` | `DNAT-Untrust-to-DMZ-Server` (index 2) -> `192.168.30.131:80 => 192.168.10.10:80` |
 
 ## 3. Steps
-1. Minimize Policy Optimizer if needed, click **Test Policy Match** under **POLICIES > Security**, and test a `Trust` -> `Untrust` flow (`192.168.20.10` -> `8.8.8.8`, TCP `443`).
-2. Run **Test Policy Match** under **POLICIES > NAT** for the same flow to verify source NAT translation, then run the matching CLI `test` and `show running nat-policy` commands.
+1. Open **POLICIES > Security** (and **POLICIES > NAT**), click **Test Policy Match**, and run simulated lookups for `Trust` -> `Untrust` and `Untrust` -> `DMZ` flows.
+2. Execute CLI `test security-policy-match`, `test nat-policy-match`, and `show running nat-policy` commands to confirm rule ordering and translations.
 
 ![Policy and NAT Troubleshooting GUI](./01-policy-nat-troubleshooting-gui.png)
 
@@ -31,5 +32,5 @@ show running nat-policy
 ![Policy and NAT Troubleshooting CLI Verification](./02-policy-nat-troubleshooting-cli.png)
 
 ## 5. Summary
-* **Test Policy Match** lets you verify rule order, zone selection, and NAT translations immediately without waiting for live traffic.
-* Checking both Security Policy and NAT Policy matches prevents misunderstandings around pre-NAT vs. post-NAT zones and IP translations.
+* **Rule Order Verification:** `Block-Trust-to-DMZ-Host` (index 6) matches before `Allow-Trust-to-DMZ` (index 7), confirming top-down rule evaluation.
+* **NAT vs. Security Zone Logic:** Outbound SNAT translates `192.168.20.10` to `192.168.30.131` via `SNAT-Trust-to-Untrust-DIPP`, while inbound DNAT matches `from Untrust to Untrust` on `192.168.30.131` and translates the destination to `192.168.10.10`.
