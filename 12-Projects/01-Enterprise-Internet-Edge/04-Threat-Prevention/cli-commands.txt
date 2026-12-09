@@ -1,0 +1,2 @@
+show config running | match TP-Enterprise-Profile-Group
+show system info

@@ -1,0 +1,42 @@
+
+COMMAND:
+show config running | match TP-Enterprise-Profile-Group
+
+OUTPUT:
+                    group TP-Enterprise-Profile-Group;
+            TP-Enterprise-Profile-Group {
+
+
+COMMAND:
+show system info
+
+OUTPUT:
+hostname: PA-FW01
+ip-address: 192.168.30.150
+public-ip-address: unknown
+netmask: 255.255.255.0
+default-gateway: 192.168.30.2
+time: Thu Dec 10 04:39:20 2026
+family: vm
+model: PA-VM
+serial: unknown
+vm-license: none
+vm-cap-tier: unknown
+vm-cpu-count: 2
+vm-memory: 8158304
+vm-mode: KVM
+sw-version: 11.0.0
+app-version: 8635-7675
+app-release-date:
+av-version: 0
+av-release-date:
+threat-version: 0
+threat-release-date:
+wf-private-version: 0
+wf-private-release-date: unknown
+url-db: paloaltonetworks
+url-filtering-version: 0000.00.00.000
+wildfire-version: 0
+wildfire-release-date:
+wildfire-rt: Disabled
+device-certificate-status: None
