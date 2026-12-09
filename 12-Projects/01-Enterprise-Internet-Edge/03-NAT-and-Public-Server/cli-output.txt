@@ -1,0 +1,83 @@
+﻿COMMAND: test nat-policy-match from Untrust to Untrust source 10.0.137.101 destination 10.0.137.2 destination-port 80 protocol 6
+
+Destination-NAT: Rule matched: DNAT-Untrust-to-DMZ-Server
+10.0.137.2:80 => 192.168.10.20:80
+
+
+COMMAND: test security-policy-match from Untrust to DMZ source 10.0.137.101 destination 10.0.137.2 protocol 6 destination-port 80
+
+"Allow-Untrust-to-DMZ-DNAT; index: 8" {
+        from Untrust;
+        source any;
+        source-region none;
+        to DMZ;
+        destination 10.0.137.2;
+        destination-region none;
+        user any;
+        source-device any;
+        destination-device any;
+        category any;
+        application/service 0:any/any/any/app-default;
+        action allow;
+        icmp-unreachable: no
+        terminal yes;
+}
+COMMAND: show log traffic query equal "( addr.src in 10.0.137.101 )"
+
+Time                App             From                            Src Port          Source
+Rule                Action          To                              Dst Port          Destination
+Src User        Dst User                        End Reason
+Rule_UUid
+====================================================================================================
+2026/12/09 22:44:52 ping            Untrust                         0                 10.0.137.101
+Allow-Trust-to-DMZ  allow           DMZ                             0                 10.0.137.2
+                                                aged-out
+f62f2bf1-d9d7-47fd-abcb-d562d4ba476c
+2026/12/09 22:55:00 unknown-tcp     Untrust                         44440             10.0.137.101
+Allow-Trust-to-DMZ  allow           DMZ                             80                10.0.137.2
+                                                tcp-fin
+f62f2bf1-d9d7-47fd-abcb-d562d4ba476c
+2026/12/09 22:55:00 unknown-tcp     Untrust                         44440             10.0.137.101
+Allow-Trust-to-DMZ  allow           DMZ                             80                10.0.137.2
+                                                tcp-fin
+f62f2bf1-d9d7-47fd-abcb-d562d4ba476c
+2026/12/09 22:55:00 unknown-tcp     Untrust                         44440             10.0.137.101
+Allow-Trust-to-DMZ  allow           DMZ                             80                10.0.137.2
+                                                tcp-fin
+f62f2bf1-d9d7-47fd-abcb-d562d4ba476c
+2026/12/09 22:55:00 unknown-tcp     Untrust                         44440             10.0.137.101
+Allow-Trust-to-DMZ  allow           DMZ                             80                10.0.137.2
+                                                tcp-fin
+f62f2bf1-d9d7-47fd-abcb-d562d4ba476c
+2026/12/09 22:55:16 unknown-tcp     Untrust                         44440             10.0.137.101
+Allow-Trust-to-DMZ  allow           DMZ                             80                10.0.137.2
+                                                tcp-fin
+f62f2bf1-d9d7-47fd-abcb-d562d4ba476c
+2026/12/09 22:56:26 ping            Untrust                         0                 10.0.137.101
+Allow-Trust-to-DMZ  allow           DMZ                             0                 10.0.137.2
+                                                aged-out
+f62f2bf1-d9d7-47fd-abcb-d562d4ba476c
+2026/12/10 03:20:21 unknown-tcp     Untrust                         11024             10.0.137.101
+Allow-Untrust-to-DM allow           DMZ                             80                10.0.137.2
+                                                tcp-fin
+be2ed7dd-0289-4518-9989-b36fe2f9751a
+2026/12/10 03:23:58 unknown-tcp     Untrust                         26504             10.0.137.101
+Allow-Untrust-to-DM allow           DMZ                             80                10.0.137.2
+                                                tcp-fin
+be2ed7dd-0289-4518-9989-b36fe2f9751a
+2026/12/10 03:23:58 unknown-tcp     Untrust                         26504             10.0.137.101
+Allow-Untrust-to-DM allow           DMZ                             80                10.0.137.2
+                                                tcp-fin
+be2ed7dd-0289-4518-9989-b36fe2f9751a
+2026/12/10 03:23:58 unknown-tcp     Untrust                         26504             10.0.137.101
+Allow-Untrust-to-DM allow           DMZ                             80                10.0.137.2
+                                                tcp-fin
+be2ed7dd-0289-4518-9989-b36fe2f9751a
+2026/12/10 03:23:58 unknown-tcp     Untrust                         26504             10.0.137.101
+Allow-Untrust-to-DM allow           DMZ                             80                10.0.137.2
+                                                tcp-fin
+be2ed7dd-0289-4518-9989-b36fe2f9751a
+2026/12/10 03:24:13 unknown-tcp     Untrust                         26504             10.0.137.101
+Allow-Untrust-to-DM allow           DMZ                             80                10.0.137.2
+                                                tcp-fin
+be2ed7dd-0289-4518-9989-b36fe2f9751a

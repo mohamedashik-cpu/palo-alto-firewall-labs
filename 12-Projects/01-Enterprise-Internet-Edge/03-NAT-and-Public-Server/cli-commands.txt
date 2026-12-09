@@ -1,0 +1,5 @@
+﻿test nat-policy-match from Untrust to Untrust source 10.0.137.101 destination 10.0.137.2 destination-port 80 protocol 6
+
+test security-policy-match from Untrust to DMZ source 10.0.137.101 destination 10.0.137.2 protocol 6 destination-port 80
+
+show log traffic query equal "( addr.src in 10.0.137.101 )"
