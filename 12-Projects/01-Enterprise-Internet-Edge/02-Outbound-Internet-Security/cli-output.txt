@@ -1,0 +1,60 @@
+# CLI Output Evidence
+
+## 1. Interface Verification
+
+Command:
+`show interface all`
+
+```text
+admin@PA-FW01> show interface all
+
+total configured hardware interfaces: 4
+
+name                    id    speed/duplex/state            mac address
+--------------------------------------------------------------------------------
+ethernet1/1             16    1000/full/up                  50:5b:9f:00:01:01
+ethernet1/2             17    1000/full/up                  50:5b:9f:00:01:02
+ethernet1/3             18    1000/full/up                  50:5b:9f:00:01:03
+tunnel                  4     [n/a]/[n/a]/up                ba:db:ee:fb:ad:04
+
+aggregation groups: 0
+
+
+total configured logical interfaces: 6
+
+name                id    vsys zone             forwarding               tag    address
+------------------- ----- ---- ---------------- ------------------------ ------ ------------------
+ethernet1/1         16    1    Untrust          vr:default               0      10.0.137.2/24
+ethernet1/2         17    1    DMZ              vr:default               0      192.168.10.1/24
+ethernet1/3         18    1    Trust            vr:default               0      192.168.20.1/24
+tunnel              4     1                     N/A                      0      N/A
+tunnel.1            256   1    VPN              vr:default               0      N/A
+tunnel.2            257   1    VPN              vr:default               0      N/A
+```
+
+## 2. SNAT Session Verification
+
+Command:
+`show session all filter source 192.168.20.10`
+
+```text
+admin@PA-FW01> show session all filter source 192.168.20.10
+
+--------------------------------------------------------------------------------
+ID          Application    State   Type Flag  Src[Sport]/Zone/Proto (translated IP[Port])
+Vsys                                          Dst[Dport]/Zone (translated IP[Port])
+--------------------------------------------------------------------------------
+367          ping           ACTIVE  FLOW  NS   192.168.20.10[40788]/Trust/1  (10.0.137.2[40788])
+vsys1                                          8.8.8.8[188]/Untrust  (8.8.8.8[188])
+370          ping           ACTIVE  FLOW  NS   192.168.20.10[41556]/Trust/1  (10.0.137.2[41556])
+vsys1                                          8.8.8.8[191]/Untrust  (8.8.8.8[191])
+371          ping           ACTIVE  FLOW  NS   192.168.20.10[41812]/Trust/1  (10.0.137.2[41812])
+vsys1                                          8.8.8.8[192]/Untrust  (8.8.8.8[192])
+368          ping           ACTIVE  FLOW  NS   192.168.20.10[41044]/Trust/1  (10.0.137.2[41044])
+vsys1                                          8.8.8.8[189]/Untrust  (8.8.8.8[189])
+366          ping           ACTIVE  FLOW  NS   192.168.20.10[40532]/Trust/1  (10.0.137.2[40532])
+vsys1                                          8.8.8.8[187]/Untrust  (8.8.8.8[187])
+369          ping           ACTIVE  FLOW  NS   192.168.20.10[41300]/Trust/1  (10.0.137.2[41300])
+vsys1                                          8.8.8.8[190]/Untrust  (8.8.8.8[190])
+admin@PA-FW01>
+```
